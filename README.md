@@ -1,62 +1,64 @@
-# Autoflex – Automotive Service Finder Platform
+# AutoFlex — Automotive Service Finder Platform
 
-This is a functional prototype for the **AutoFlex** web application, a modern platform aiming to centralize and facilitate the discovery of automotive services in Romania.
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?logo=firebase&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/Demo-Live%20on%20GitHub%20Pages-222?logo=github)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
----
+**AutoFlex** is a responsive web platform designed to centralize automotive service discovery in Romania, connecting car owners with verified repair shops, car washes, and rental providers through a clean search experience and dedicated client/provider dashboards.
 
-## 🎓 Academic Context
-
-This project was developed for the **Applied Informatics** course.
-
-* **Author:** Balasa Emilian–Valentin
-* **Specialization:** FILS – CTI (English)
-* **Coordinating Teacher:** sl. dr. ing. Mitrea Dan Alexandru
+🔗 **[Live Demo (GitHub Pages)](https://emilianbalasa.github.io/AutoFlex)**
 
 ---
 
-## 🚀 Live Demo
+## Preview
 
-You can view the live prototype, hosted on GitHub Pages, here:
-
-**[View Demo](https://emilianbalasa.github.io/AutoFlex)**
+| Landing & Service Search | Service Catalog |
+| :---: | :---: |
+| ![AutoFlex Home](docs/screenshots/home.png) | ![AutoFlex Services](docs/screenshots/services.png) |
 
 ---
 
-## 🎯 Project Objectives
+## Key Features
 
-The main objective is to fill a gap in the Romanian market by creating a unique platform where clients can find and evaluate auto services.
+- **Service & Location Search:** Filter automotive services by keyword, category, and city directly from the landing page (`index.html`, `services.html`).
+- **Provider Directory:** Dedicated browsing of registered automotive providers and service offerings (`providers.html`).
+- **Role-Based Dashboards:** Separate interfaces for clients (`client-dashboard.html`) and service providers (`provider-dashboard.html`), backed by Firebase Firestore.
+- **Authentication & Contact Flows:** Login/registration screens (`login.html`) and contact form handling (`contact.html`, `api/contact-mailer.php`).
 
-* **Centralization:** Creating a centralized platform for service discovery.
-* **Provider Profiles:** Allowing service providers to showcase their services in detail.
-* **Easy Search:** Implementing a search system based on name, location, or service.
-* **Adapting a Successful Model:** The project adapts the concept of booking applications (like MERO) to the specific automotive niche.
+---
 
-## 🛠️ Technologies Used
+## Tech Stack
 
-* **HTML:** For structuring the web pages.
-* **CSS:** For styling and responsive layout.
-* **JavaScript:** For interactivity and dynamic content.
-* **Firebase:** Used as a real-time database (Firestore) for storing data.
-* **PHP:** Used minimally for certain backend logic.
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **Backend / Database:** Google Firebase Firestore (`firebase-config.js`, `firestore.rules`, `firestore.indexes.json`)
+- **Auxiliary Server Script:** PHP (`api/contact-mailer.php`)
+- **Hosting:** GitHub Pages
 
-## 🔒 Important Note: Security and Demo Limitations
+---
 
-This project is configured as a **public, read-only prototype**.
+## Architecture & Demo Security Model
 
-To protect the database integrity, **strict Security Rules** have been implemented in Google Firebase.
+The hosted demo runs as a **public, read-only prototype**:
+- Firestore security rules (`firestore.rules`) permit read operations for browsing services and providers while blocking client-side writes (`allow write: if false;`) to protect demo data integrity.
+- See [FIREBASE-SETUP.md](FIREBASE-SETUP.md) for configuring your own Firebase project if running a writable local instance.
 
-> **What this means:**
->
-> * **You CAN VIEW:** You can browse the site and see all data (services, providers, etc.), as the rules permit `read` operations.
-> * **You CANNOT WRITE:** Any `write` operation (create, update, delete) is **completely blocked** at the server level (`allow write: if false;`).
->
-> Therefore, features like **account creation**, **login**, and **form submission** are **intentionally disabled** in this public demo.
+---
 
-## 🏁 Conclusion and Future Work
+## Local Development
 
-This prototype demonstrates a clean and intuitive UI, focused on service discovery.
+```bash
+git clone https://github.com/EmilianBalasa/AutoFlex.git
+cd AutoFlex
+# Serve static files with any local HTTP server, e.g.:
+python -m http.server 8000
+```
 
-Planned future features include:
-* Implementing a **rating system**
-* Adding an **online booking system**
-* Introducing **advanced search filters**
+Then open `http://localhost:8000` in your browser.
+
+---
+
+## License & Academic Note
+
+Licensed under the [MIT License](LICENSE).  
+*Originally built as a university prototype for Applied Informatics (UNSTPB — FILS).*
